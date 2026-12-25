@@ -1,6 +1,6 @@
 # Genie eval results (rules planner)
 
-Run 2026-12-25T13:46:30+00:00 against `http://127.0.0.1:58815`.
+Run 2026-12-25T15:18:50+00:00 against `https://twiggy-genie-gcjn.onrender.com`.
 
 | Metric | Value |
 |---|---|
@@ -8,8 +8,8 @@ Run 2026-12-25T13:46:30+00:00 against `http://127.0.0.1:58815`.
 | Task success | 40/40 (100%) |
 | Constraint violations | 0 (in 0 intents) |
 | Avg tool calls per task | 5.8 |
-| Avg latency per turn | 202 ms (p95 271 ms) |
-| Avg latency per task | 583 ms |
+| Avg latency per turn | 1182 ms (p95 1464 ms) |
+| Avg latency per task | 3800 ms |
 | Cost | $0.0 total, $0.0 per task |
 
 | # | Request | Result | Tool calls | Notes |

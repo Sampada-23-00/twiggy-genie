@@ -10,6 +10,17 @@ Stack: Python 3.12, FastAPI, SQLAlchemy 2, PostgreSQL 17 (Neon or Supabase in pr
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the design and the reasoning behind it.
 
+## Live deployment
+
+| | |
+|---|---|
+| Genie web app | https://twiggy-genie-gcjn.onrender.com |
+| MCP endpoint | `https://twiggy-genie-gcjn.onrender.com/mcp` |
+| Test token | `POST https://twiggy-genie-gcjn.onrender.com/api/eval/token` (see below) |
+| REST API docs | https://twiggy-genie-gcjn.onrender.com/docs |
+
+Hosting: Render (Docker, Frankfurt) + Neon Postgres 17 (AWS eu-central-1). The free Render instance sleeps after 15 minutes idle; the first request after that takes about 50 seconds while it wakes.
+
 ---
 
 ## Quick start (local)
@@ -120,16 +131,21 @@ It writes `evals/results/<planner>-<timestamp>.json` (with full transcripts) and
 
 ### Results
 
-| Metric | Rule planner (Postgres, 40 intents) |
-|---|---|
-| Task success | **40 / 40** |
-| Constraint violations | **0** |
-| Avg tool calls per task | 5.8 |
-| Avg latency per turn | 202 ms (p95 271 ms) |
-| Avg latency per task (1–3 turns) | 583 ms |
-| Cost | $0 (no LLM calls) |
+| Metric | Live deployment (Render + Neon) | Local (Postgres 17) |
+|---|---|---|
+| Intents run | 40 | 40 |
+| Task success | **40 / 40** | **40 / 40** |
+| Constraint violations | **0** | **0** |
+| Avg tool calls per task | 5.8 | 5.8 |
+| Avg latency per turn | 1,182 ms (p95 1,464 ms) | 202 ms (p95 271 ms) |
+| Avg latency per task (1–3 turns) | 3,800 ms | 583 ms |
+| Cost | $0 (rule planner, no LLM calls) | $0 |
 
-**How to read these numbers.** They come from the deterministic rule planner, because no LLM key was set when they were recorded. Latency is local (app, DB and MCP on one machine) and includes the real MCP HTTP round trips. 100% on 40 intents that repeat 9 patterns is a narrow test: it shows the guardrails hold, not that the agent understands open-ended language. Run `--planner llm` to measure the LLM path; its cost is computed from token usage × `LLM_INPUT/OUTPUT_COST_PER_MTOK`.
+In the live run the eval script (and Genie) ran on a laptop in India and called the MCP server in Frankfurt, so each tool call includes an intercontinental round trip. When Genie runs on Render next to the database (the web chat), a turn takes about 100–400 ms.
+
+Reproduce: `python -m evals.run_evals --base-url https://twiggy-genie-gcjn.onrender.com`
+
+**How to read these numbers.** They come from the deterministic rule planner, because no LLM key was set when they were recorded. Latency is local (app, DB and MCP on one machine) and includes the real MCP HTTP round trips. 100% on 40 intents that repeat 9 patterns is a narrow test: it shows the guardrails hold, not that the agent understands open-ended language. The LLM planner has not been measured yet. Run `--planner llm` to measure it; its cost is computed from token usage × `LLM_INPUT/OUTPUT_COST_PER_MTOK`.
 
 Notable cases (the full transcripts are in the JSON):
 
