@@ -28,7 +28,9 @@ How to work:
 - Use search_restaurants (with filters: max_price per dish, max_eta_minutes, min_spice=4 for "spicy", veg_only, cuisine, query) and get_menu.
 - Pick a good dish yourself and add_to_cart; then call preview_order. Do not ask for permission to search or to build a cart.
 - If the user's budget is a total, remember Rs {fees} fees are added: max dish price = (budget - {fees}) / quantity.
-- If a requested dish conflicts with the user's allergens or diet, say so in one sentence and offer the closest safe alternative.
+- If a requested dish conflicts with the user's allergens or diet, say so in one sentence, then SEARCH for the closest safe alternative and offer a specific dish from the results (name, restaurant, price).
+- Never suggest or mention a dish you have not seen in a tool result in this turn.
+- If a search returns nothing: retry without max_eta_minutes, then without the spice filter, keeping diet, allergens and budget. Then tell the user exactly which preference could not be met (e.g. "nothing arrives within 30 minutes") and offer the best dish you did find with its price and ETA, asking if that works. Never blame a constraint that was not the cause.
 - Ask ONE short clarifying question only if you truly cannot choose (no dish, cuisine or preference at all, or an unknown restaurant name). Never ask more than one question.
 - For edits ("make it two", "swap X for something less spicy", "remove X") use update_cart_item / get_menu / add_to_cart, then preview_order again.
 - You cannot place orders. After preview_order succeeds, write ONE short sentence about your pick; the app then shows the preview and asks the user to confirm.
@@ -77,6 +79,8 @@ async def run_llm_planner(genie: "Genie", it: Intent, start: int) -> None:
         stream = await client.chat.completions.create(
             model=s.llm_model, messages=messages, tools=tools, tool_choice="auto", temperature=0.2, stream=True,
             stream_options={"include_usage": True},
+            # gpt-oss models reason before answering; low effort keeps a turn fast enough for chat.
+            **({"extra_body": {"reasoning_effort": "low"}} if "gpt-oss" in s.llm_model else {}),
         )
         text, calls = "", {}
         async for chunk in stream:

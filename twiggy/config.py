@@ -40,9 +40,9 @@ class Settings(BaseSettings):
     # Empty api key -> Genie uses its deterministic rule-based planner.
     llm_api_key: str = ""
     llm_base_url: str = "https://api.groq.com/openai/v1"
-    llm_model: str = "llama-3.3-70b-versatile"
-    llm_input_cost_per_mtok: float = 0.59
-    llm_output_cost_per_mtok: float = 0.79
+    llm_model: str = "openai/gpt-oss-120b"
+    llm_input_cost_per_mtok: float = 0.15
+    llm_output_cost_per_mtok: float = 0.60
 
     # Where Genie reaches the MCP server (itself, by default).
     mcp_url: str = ""
