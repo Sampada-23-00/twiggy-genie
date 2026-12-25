@@ -1,0 +1,25 @@
+# Local stack: Postgres + Twiggy. `docker compose up --build`, then open http://localhost:8000
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: twiggy
+      POSTGRES_PASSWORD: twiggy-local-only
+      POSTGRES_DB: twiggy
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U twiggy"]
+      interval: 2s
+      retries: 20
+  app:
+    build: .
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgresql+psycopg://twiggy:twiggy-local-only@db:5432/twiggy
+      PUBLIC_URL: http://localhost:8000
+      MCP_URL: http://localhost:8000/mcp
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.groq.com/openai/v1}
+      LLM_MODEL: ${LLM_MODEL:-llama-3.3-70b-versatile}
+    ports: ["8000:8000"]

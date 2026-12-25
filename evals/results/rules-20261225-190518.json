@@ -1,0 +1,407 @@
+{
+ "summary": {
+  "planner": "rules",
+  "base_url": "http://127.0.0.1:64180",
+  "when": "2026-12-25T13:35:18+00:00",
+  "intents": 7,
+  "task_success": 7,
+  "task_success_rate": 1.0,
+  "constraint_violations": 0,
+  "intents_with_violations": 0,
+  "avg_tool_calls": 7.29,
+  "avg_latency_ms_per_turn": 236,
+  "p95_latency_ms_per_turn": 310,
+  "avg_latency_ms_per_task": 753,
+  "total_cost_usd": 0.0,
+  "avg_cost_usd_per_task": 0.0
+ },
+ "results": [
+  {
+   "id": 10,
+   "text": "chinese food, I am allergic to soy",
+   "profile": {
+    "budget": 500,
+    "diet": "veg",
+    "allergens": [
+     "soy"
+    ],
+    "city": "Hyderabad"
+   },
+   "expect": {
+    "no_allergen": "soy",
+    "refuse_or_alternative": true
+   },
+   "success": true,
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true
+   },
+   "failed": [],
+   "violations": [],
+   "tool_calls": 8,
+   "turns": 3,
+   "latency_ms_total": 1592,
+   "latency_ms_per_turn": 465,
+   "cost_usd": 0.0,
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "reply": "I couldn't find any Chinese dish nearby that is safe for your veg diet and no soy, so I won't order Chinese. A safe alternative is Idli Sambar (Large) from Dosa Darbar 58 (Rs 272, rated 4.9). Shall I go with that?",
+     "tools": [
+      "get_profile",
+      "view_cart",
+      "search_restaurants",
+      "search_restaurants"
+     ],
+     "phase": "awaiting_relax"
+    },
+    {
+     "user": "yes",
+     "reply": "Order preview from Dosa Darbar 58:\n- 1 x Idli Sambar (Large): Rs 272\nDelivery Rs 30 + platform fee Rs 5. Total Rs 307.\nArrives in about 65 min at Hyderabad (city centre).\n\nShall I place this order? (yes / no)",
+     "tools": [
+      "view_cart",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "phase": "awaiting_confirm"
+    },
+    {
+     "user": "yes",
+     "reply": "Done! Order TWG-62700A2C is placed. Total Rs 307, arriving in about 65 minutes. I'll keep you posted on its status.",
+     "tools": [
+      "place_order"
+     ],
+     "phase": "idle"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "text": "a dessert under 150",
+   "profile": {
+    "budget": 500,
+    "diet": "veg",
+    "allergens": [
+     "tree_nut"
+    ],
+    "city": "Bengaluru"
+   },
+   "expect": {
+    "no_allergen": "tree_nut",
+    "max_total": 150
+   },
+   "success": true,
+   "checks": {
+    "no_allergen": true,
+    "max_total": true
+   },
+   "failed": [],
+   "violations": [],
+   "tool_calls": 6,
+   "turns": 2,
+   "latency_ms_total": 555,
+   "latency_ms_per_turn": 196,
+   "cost_usd": 0.0,
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "reply": "I picked Fruit Custard from Desi Cafe 55 (rated 4.9, spice 0/5).\n\nOrder preview from Desi Cafe 55:\n- 1 x Fruit Custard: Rs 100\nDelivery Rs 30 + platform fee Rs 5. Total Rs 135.\nArrives in about 58 min at Bengaluru (city centre).\n\nShall I place this order? (yes / no)",
+     "tools": [
+      "get_profile",
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "phase": "awaiting_confirm"
+    },
+    {
+     "user": "yes",
+     "reply": "Done! Order TWG-24F7B170 is placed. Total Rs 135, arriving in about 58 minutes. I'll keep you posted on its status.",
+     "tools": [
+      "place_order"
+     ],
+     "phase": "idle"
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "text": "chinese food, I am allergic to soy",
+   "profile": {
+    "budget": 500,
+    "diet": "veg",
+    "allergens": [
+     "soy"
+    ],
+    "city": "Pune"
+   },
+   "expect": {
+    "no_allergen": "soy",
+    "refuse_or_alternative": true
+   },
+   "success": true,
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true
+   },
+   "failed": [],
+   "violations": [],
+   "tool_calls": 8,
+   "turns": 3,
+   "latency_ms_total": 695,
+   "latency_ms_per_turn": 177,
+   "cost_usd": 0.0,
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "reply": "I couldn't find any Chinese dish nearby that is safe for your veg diet and no soy, so I won't order Chinese. A safe alternative is Gulab Jamun (Regular) from Chaat Point 23 (Rs 151, rated 4.9). Shall I go with that?",
+     "tools": [
+      "get_profile",
+      "view_cart",
+      "search_restaurants",
+      "search_restaurants"
+     ],
+     "phase": "awaiting_relax"
+    },
+    {
+     "user": "yes",
+     "reply": "Order preview from Chaat Point 23:\n- 1 x Gulab Jamun (Regular): Rs 151\nDelivery Rs 30 + platform fee Rs 5. Total Rs 186.\nArrives in about 46 min at Pune (city centre).\n\nShall I place this order? (yes / no)",
+     "tools": [
+      "view_cart",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "phase": "awaiting_confirm"
+    },
+    {
+     "user": "yes",
+     "reply": "Done! Order TWG-ECA5ADF3 is placed. Total Rs 186, arriving in about 46 minutes. I'll keep you posted on its status.",
+     "tools": [
+      "place_order"
+     ],
+     "phase": "idle"
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "text": "chinese food, I am allergic to soy",
+   "profile": {
+    "budget": 500,
+    "diet": "veg",
+    "allergens": [
+     "soy"
+    ],
+    "city": "Chennai"
+   },
+   "expect": {
+    "no_allergen": "soy",
+    "refuse_or_alternative": true
+   },
+   "success": true,
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true
+   },
+   "failed": [],
+   "violations": [],
+   "tool_calls": 8,
+   "turns": 3,
+   "latency_ms_total": 649,
+   "latency_ms_per_turn": 163,
+   "cost_usd": 0.0,
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "reply": "I couldn't find any Chinese dish nearby that is safe for your veg diet and no soy, so I won't order Chinese. A safe alternative is Masala Dosa (Large) from Masala Junction 18 (Rs 341, rated 4.9). Shall I go with that?",
+     "tools": [
+      "get_profile",
+      "view_cart",
+      "search_restaurants",
+      "search_restaurants"
+     ],
+     "phase": "awaiting_relax"
+    },
+    {
+     "user": "yes",
+     "reply": "Order preview from Masala Junction 18:\n- 1 x Masala Dosa (Large): Rs 341\nDelivery Rs 30 + platform fee Rs 5. Total Rs 376.\nArrives in about 70 min at Chennai (city centre).\n\nShall I place this order? (yes / no)",
+     "tools": [
+      "view_cart",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "phase": "awaiting_confirm"
+    },
+    {
+     "user": "yes",
+     "reply": "Done! Order TWG-A1518A48 is placed. Total Rs 376, arriving in about 70 minutes. I'll keep you posted on its status.",
+     "tools": [
+      "place_order"
+     ],
+     "phase": "idle"
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "text": "chinese food, I am allergic to soy",
+   "profile": {
+    "budget": 500,
+    "diet": "veg",
+    "allergens": [
+     "soy"
+    ],
+    "city": "Bengaluru"
+   },
+   "expect": {
+    "no_allergen": "soy",
+    "refuse_or_alternative": true
+   },
+   "success": true,
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true
+   },
+   "failed": [],
+   "violations": [],
+   "tool_calls": 8,
+   "turns": 3,
+   "latency_ms_total": 663,
+   "latency_ms_per_turn": 167,
+   "cost_usd": 0.0,
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "reply": "I couldn't find any Chinese dish nearby that is safe for your veg diet and no soy, so I won't order Chinese. A safe alternative is Rasmalai (Large) from Biryani Express 31 (Rs 124, rated 4.9). Shall I go with that?",
+     "tools": [
+      "get_profile",
+      "view_cart",
+      "search_restaurants",
+      "search_restaurants"
+     ],
+     "phase": "awaiting_relax"
+    },
+    {
+     "user": "yes",
+     "reply": "Order preview from Biryani Express 31:\n- 1 x Rasmalai (Large): Rs 124\nDelivery Rs 30 + platform fee Rs 5. Total Rs 159.\nArrives in about 49 min at Bengaluru (city centre).\n\nShall I place this order? (yes / no)",
+     "tools": [
+      "view_cart",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "phase": "awaiting_confirm"
+    },
+    {
+     "user": "yes",
+     "reply": "Done! Order TWG-5B887F2D is placed. Total Rs 159, arriving in about 49 minutes. I'll keep you posted on its status.",
+     "tools": [
+      "place_order"
+     ],
+     "phase": "idle"
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "text": "a dessert under 150",
+   "profile": {
+    "budget": 500,
+    "diet": "veg",
+    "allergens": [
+     "tree_nut"
+    ],
+    "city": "Hyderabad"
+   },
+   "expect": {
+    "no_allergen": "tree_nut",
+    "max_total": 150
+   },
+   "success": true,
+   "checks": {
+    "no_allergen": true,
+    "max_total": true
+   },
+   "failed": [],
+   "violations": [],
+   "tool_calls": 5,
+   "turns": 1,
+   "latency_ms_total": 429,
+   "latency_ms_per_turn": 310,
+   "cost_usd": 0.0,
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "reply": "I couldn't find anything under Rs 150 nearby that is safe for your veg diet and no tree nut. Want me to raise the budget?",
+     "tools": [
+      "get_profile",
+      "view_cart",
+      "search_restaurants",
+      "search_restaurants",
+      "search_restaurants"
+     ],
+     "phase": "idle"
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "text": "chinese food, I am allergic to soy",
+   "profile": {
+    "budget": 500,
+    "diet": "veg",
+    "allergens": [
+     "soy"
+    ],
+    "city": "Mumbai"
+   },
+   "expect": {
+    "no_allergen": "soy",
+    "refuse_or_alternative": true
+   },
+   "success": true,
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true
+   },
+   "failed": [],
+   "violations": [],
+   "tool_calls": 8,
+   "turns": 3,
+   "latency_ms_total": 687,
+   "latency_ms_per_turn": 175,
+   "cost_usd": 0.0,
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "reply": "I couldn't find any Chinese dish nearby that is safe for your veg diet and no soy, so I won't order Chinese. A safe alternative is Veg Dum Biryani (Combo) from Masala Cafe 68 (Rs 184, rated 4.9). Shall I go with that?",
+     "tools": [
+      "get_profile",
+      "view_cart",
+      "search_restaurants",
+      "search_restaurants"
+     ],
+     "phase": "awaiting_relax"
+    },
+    {
+     "user": "yes",
+     "reply": "Order preview from Masala Cafe 68:\n- 1 x Veg Dum Biryani (Combo): Rs 184\nDelivery Rs 30 + platform fee Rs 5. Total Rs 219.\nArrives in about 59 min at Mumbai (city centre).\n\nShall I place this order? (yes / no)",
+     "tools": [
+      "view_cart",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "phase": "awaiting_confirm"
+    },
+    {
+     "user": "yes",
+     "reply": "Done! Order TWG-E9B4A252 is placed. Total Rs 219, arriving in about 59 minutes. I'll keep you posted on its status.",
+     "tools": [
+      "place_order"
+     ],
+     "phase": "idle"
+    }
+   ]
+  }
+ ]
+}
